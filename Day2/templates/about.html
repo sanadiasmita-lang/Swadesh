@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Swadesh</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #7a1212;
+      --maroon-dark: #5e0c0c;
+      --gold: #c8892b;
+      --gold-light: #f0b95a;
+      --cream: #fdf4e3;
+      --text: #3d1a1a;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 30%, rgba(255, 214, 160, .45), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(255, 224, 180, .5), transparent 45%),
+        var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand-name { font-family: 'Playfair Display', serif; }
+    .script { font-family: 'Dancing Script', cursive; }
+
+    /* ---------- Corner mandalas ---------- */
+    .mandala {
+      position: fixed; width: 200px; height: 200px; border-radius: 50%;
+      border: 2px dashed rgba(200,137,43,.5); pointer-events: none; z-index: 0;
+      box-shadow: inset 0 0 0 14px rgba(200,137,43,.1), inset 0 0 0 30px rgba(200,137,43,.08), inset 0 0 0 46px rgba(200,137,43,.06);
+      animation: rotate 60s linear infinite;
+    }
+    .mandala.tl { top: -100px; left: -100px; }
+    .mandala.tr { top: 90px; right: -100px; }
+    .mandala.bl { bottom: 40px; left: -100px; }
+    .mandala.br { bottom: -80px; right: -80px; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* ---------- Header ---------- */
+    header.site-header {
+      position: relative; z-index: 5;
+      padding: .8rem 0;
+      border-bottom: 6px double var(--gold);
+      background: rgba(253,244,227,.92);
+      backdrop-filter: blur(6px);
+    }
+    .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+    .brand-logo { font-size: 3.6rem; color: var(--gold); line-height: 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+    .brand-name { font-size: 3.4rem; font-weight: 800; color: var(--maroon); line-height: .95; margin: 0; }
+    .brand-tag { color: var(--maroon); font-size: 1.05rem; letter-spacing: .4px; }
+    .brand-tag i { font-size: .4rem; vertical-align: middle; margin: 0 .4rem; color: var(--gold); }
+    .brand-divider { width: 2px; height: 80px; background: var(--gold); margin: 0 1.5rem; opacity: .8; }
+
+    .site-header .nav-link {
+      color: var(--text); font-weight: 500; padding: .55rem 1.1rem !important; border-radius: 50px; transition: .25s;
+    }
+    .site-header .nav-link i { margin-right: .35rem; }
+    .site-header .nav-link:hover { background: rgba(122,18,18,.08); color: var(--maroon); }
+    .site-header .nav-link.active { background: var(--maroon); color: #fff; }
+    .btn-account {
+      background: var(--maroon); color: #fff; border-radius: 50px; padding: .6rem 1.4rem; border: 0; font-weight: 500;
+    }
+    .btn-account:hover { background: var(--maroon-dark); color: #fff; }
+
+    /* ---------- About section ---------- */
+    main { position: relative; z-index: 2; flex: 1; padding: 2.5rem 0 3rem; }
+
+    .lotus-top { text-align: center; color: var(--gold); font-size: 3rem; line-height: 1; }
+    .title-wrap { text-align: center; margin-bottom: 1.8rem; }
+    .title-orn { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+    .title-orn::before, .title-orn::after { content: ""; height: 1px; width: 160px; background: var(--gold); }
+    .page-title { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; color: var(--maroon); margin: 0; }
+    .page-sub { font-family: 'Dancing Script', cursive; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--maroon); margin: 0; }
+    .diamond { width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); margin: .8rem auto 0; }
+
+    /* Left illustration */
+    .illustration {
+      position: relative; height: 100%; min-height: 460px; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%);
+    }
+    .flag-brush {
+      position: absolute; inset: 0; border-radius: 20px; opacity: .9;
+      background:
+        linear-gradient(115deg, #ff9933 0%, #ff9933 18%, transparent 19%),
+        linear-gradient(135deg, transparent 22%, #138808 23%, #138808 36%, transparent 37%);
+      -webkit-mask-image: radial-gradient(ellipse at 0% 0%, #000 0%, transparent 70%);
+              mask-image: radial-gradient(ellipse at 0% 0%, #000 0%, transparent 70%);
+    }
+    .scene {
+      position: absolute; left: 0; right: 0; bottom: 70px;
+      display: flex; align-items: flex-end; justify-content: center; gap: .3rem;
+      font-size: clamp(3rem, 6vw, 5rem);
+      filter: drop-shadow(0 8px 8px rgba(0,0,0,.25));
+    }
+    .scene span { display: inline-block; animation: float 5s ease-in-out infinite; }
+    .scene span:nth-child(2) { animation-delay: .5s; font-size: 1.3em; }
+    .scene span:nth-child(3) { animation-delay: 1s; }
+    .scene span:nth-child(4) { animation-delay: 1.5s; }
+    .scene-front {
+      position: absolute; left: 0; right: 0; bottom: 5px; text-align: center;
+      font-size: clamp(2.5rem, 5vw, 4rem); filter: drop-shadow(0 6px 6px rgba(0,0,0,.25));
+    }
+    .scene-front span { display: inline-block; animation: float 4s ease-in-out infinite; margin: 0 .2rem; }
+    .scene-front span:nth-child(even) { animation-delay: .8s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .birds { position: absolute; top: 28%; left: 40%; font-size: 1.3rem; color: #4a2c1a; animation: float 6s ease-in-out infinite; }
+    .illu-caption {
+      position: absolute; left: 1.2rem; bottom: .2rem; z-index: 2;
+      font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--maroon); line-height: 1.1;
+    }
+    .illu-caption::after {
+      content: ""; display: block; width: 190px; height: 3px; margin-top: .4rem; border-radius: 50%;
+      background: var(--maroon);
+    }
+
+    /* Right info card */
+    .info-card {
+      background: rgba(255, 250, 240, .92);
+      border: 1px solid var(--gold); border-radius: 22px;
+      padding: 1.8rem 2rem 1rem; box-shadow: 0 10px 35px rgba(122,18,18,.12);
+      transition: box-shadow .3s;
+    }
+    .info-card:hover { box-shadow: 0 16px 45px rgba(122,18,18,.2); }
+    .info-block { padding: 1rem 0; border-bottom: 1px solid rgba(200,137,43,.55); }
+    .info-block:first-child { padding-top: 0; }
+    .info-block h3 {
+      display: flex; align-items: center; gap: .8rem;
+      font-size: 1.55rem; font-weight: 700; color: var(--maroon); margin-bottom: .4rem;
+    }
+    .info-block h3 i { color: var(--gold); font-size: 1.9rem; transition: transform .5s; }
+    .info-block:hover h3 i { transform: rotate(360deg) scale(1.15); }
+    .info-block p { margin: 0 0 0 3.1rem; line-height: 1.65; font-size: 1.02rem; }
+
+    .trust-row { padding: 1.2rem 0 .8rem; }
+    .trust-item { text-align: center; padding: .3rem .6rem; transition: transform .3s; }
+    .trust-item:hover { transform: translateY(-6px); }
+    .trust-item i { font-size: 2.2rem; color: var(--maroon); display: block; margin-bottom: .3rem; }
+    .trust-item span { font-size: .95rem; line-height: 1.3; display: block; }
+    @media (min-width: 768px) { .trust-item + .trust-item { border-left: 1px solid var(--gold); } }
+
+    /* ---------- Footer band ---------- */
+    footer.band {
+      position: relative; z-index: 5;
+      background: linear-gradient(90deg, var(--maroon-dark), var(--maroon), var(--maroon-dark));
+      color: #fff; padding: 1rem 0; text-align: center;
+    }
+    .band-inner { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+    .band-inner::before, .band-inner::after { content: ""; height: 1px; flex: 0 1 260px; background: var(--gold-light); }
+    .band-inner i { color: var(--gold-light); font-size: 2rem; }
+    .band-text { font-family: 'Dancing Script', cursive; font-size: 1.9rem; font-style: italic; margin: 0; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(35px); transition: all .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.show { opacity: 1; transform: none; }
+    .reveal.left { transform: translateX(-50px); }
+    .reveal.left.show { transform: none; }
+  </style>
+</head>
+<body>
+
+  <div class="mandala tl"></div>
+  <div class="mandala tr"></div>
+  <div class="mandala bl"></div>
+  <div class="mandala br"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg p-0">
+        <a class="brand" href="#">
+          <span class="brand-logo"><i class="bi bi-flower1"></i></span>
+          <div>
+            <h1 class="brand-name">Swadesh</h1>
+            <div class="brand-tag">Tradition <i class="bi bi-circle-fill"></i> Culture <i class="bi bi-circle-fill"></i> Pride</div>
+          </div>
+        </a>
+        <span class="brand-divider d-none d-lg-block"></span>
+
+        <button class="navbar-toggler ms-auto" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav me-auto mt-3 mt-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-house-fill"></i>Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bag-fill"></i>Shop</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-info-circle-fill"></i>About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-headset"></i>Contact</a></li>
+          </ul>
+          <div class="dropdown mt-3 mt-lg-0">
+            <button class="btn btn-account dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-fill me-2"></i>My Account</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Orders</a></li>
+              <li><a class="dropdown-item" href="#">Wishlist</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container">
+
+      <div class="title-wrap reveal">
+        <div class="lotus-top"><i class="bi bi-flower1"></i></div>
+        <div class="title-orn"><h2 class="page-title">About Us</h2></div>
+        <p class="page-sub">Rooted in Tradition, Crafted for You</p>
+        <div class="diamond"></div>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+
+        <!-- Illustration -->
+        <div class="col-lg-5 reveal left">
+          <div class="illustration">
+            <div class="flag-brush"></div>
+            <div class="birds">〰 ⌄ ⌄</div>
+            <div class="scene"><span>🏛️</span><span>🕌</span><span>🛕</span></div>
+            <div class="scene-front"><span>🎭</span><span>🪔</span><span>🏺</span><span>💃</span><span>🦚</span><span>🌼</span></div>
+            <div class="illu-caption">Discover India's<br>Timeless Traditions.</div>
+          </div>
+        </div>
+
+        <!-- Info card -->
+        <div class="col-lg-7 reveal">
+          <div class="info-card">
+
+            <div class="info-block">
+              <h3><i class="bi bi-flower1"></i>Our Story</h3>
+              <p>Swadesh was born from a simple idea — to bring the rich heritage and timeless traditions of India closer to you. We celebrate our culture through handcrafted products, traditional wear, and authentic Indian treasures that carry the essence of our roots.</p>
+            </div>
+
+            <div class="info-block">
+              <h3><i class="bi bi-flower1"></i>Our Mission</h3>
+              <p>To promote Indian culture and support local artisans by offering high-quality, handcrafted and traditional products, while providing a seamless and joyful shopping experience.</p>
+            </div>
+
+            <div class="info-block">
+              <h3><i class="bi bi-flower1"></i>Our Vision</h3>
+              <p>To become a trusted platform that connects people with the heart of India — its traditions, art, and craftsmanship — across the world.</p>
+            </div>
+
+            <div class="row trust-row g-2">
+              <div class="col-6 col-md-3 trust-item"><i class="bi bi-shield-fill-check"></i><span>Trusted<br>Shopping</span></div>
+              <div class="col-6 col-md-3 trust-item"><i class="bi bi-cup-hot-fill"></i><span>Authentic<br>Products</span></div>
+              <div class="col-6 col-md-3 trust-item"><i class="bi bi-truck"></i><span>Fast &amp; Reliable<br>Delivery</span></div>
+              <div class="col-6 col-md-3 trust-item"><i class="bi bi-heart"></i><span>Support<br>Indian Artisans</span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER BAND -->
+  <footer class="band">
+    <div class="container">
+      <div class="band-inner">
+        <i class="bi bi-flower1"></i>
+        <p class="band-text">Swadesh – Bringing India Closer to You</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('show'), i * 120);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

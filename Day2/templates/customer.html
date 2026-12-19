@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Details – Swadesh</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #7a1212;
+      --maroon-dark: #5e0c0c;
+      --gold: #c8892b;
+      --gold-light: #f0b95a;
+      --cream: #fdf4e3;
+      --text: #3d1a1a;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 30%, rgba(255, 214, 160, .45), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(255, 224, 180, .5), transparent 45%),
+        var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-name { font-family: 'Playfair Display', serif; }
+
+    /* ---------- Mandalas ---------- */
+    .mandala {
+      position: fixed; width: 200px; height: 200px; border-radius: 50%;
+      border: 2px dashed rgba(200,137,43,.5); pointer-events: none; z-index: 0;
+      box-shadow: inset 0 0 0 14px rgba(200,137,43,.1), inset 0 0 0 30px rgba(200,137,43,.08), inset 0 0 0 46px rgba(200,137,43,.06);
+      animation: rotate 60s linear infinite;
+    }
+    .mandala.tl { top: -100px; left: -100px; }
+    .mandala.tr { top: 90px; right: -100px; }
+    .mandala.bl { bottom: 40px; left: -100px; }
+    .mandala.br { bottom: -80px; right: -80px; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* ---------- Header ---------- */
+    header.site-header {
+      position: relative; z-index: 5; padding: .8rem 0;
+      border-bottom: 6px double var(--gold);
+      background: rgba(253,244,227,.92); backdrop-filter: blur(6px);
+    }
+    .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+    .brand-logo { font-size: 3.4rem; color: var(--gold); line-height: 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+    .brand-name { font-size: 3.2rem; font-weight: 800; color: var(--maroon); line-height: .95; margin: 0; }
+    .brand-tag { color: var(--maroon); font-size: 1.05rem; letter-spacing: .4px; }
+    .brand-tag i { font-size: .4rem; vertical-align: middle; margin: 0 .4rem; color: var(--gold); }
+    .brand-divider { width: 2px; height: 80px; background: var(--gold); margin: 0 1.5rem; opacity: .8; }
+    .site-header .nav-link { color: var(--text); font-weight: 500; padding: .55rem 1.1rem !important; border-radius: 50px; transition: .25s; }
+    .site-header .nav-link i { margin-right: .35rem; }
+    .site-header .nav-link:hover { background: rgba(122,18,18,.08); color: var(--maroon); }
+    .btn-account { background: var(--maroon); color: #fff; border-radius: 50px; padding: .6rem 1.4rem; border: 0; font-weight: 500; }
+    .btn-account:hover { background: var(--maroon-dark); color: #fff; }
+
+    /* ---------- Main ---------- */
+    main { position: relative; z-index: 2; flex: 1; padding: 2rem 0 3rem; }
+
+    .title-wrap { text-align: center; margin-bottom: 1.6rem; }
+    .lotus-top { color: var(--gold); font-size: 2.8rem; line-height: 1; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+    .lotus-top::before, .lotus-top::after { content: ""; height: 1px; width: 200px; background: var(--gold); }
+    .page-title { font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 800; color: var(--maroon); margin: 0; }
+    .page-sub { font-family: 'Dancing Script', cursive; font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--maroon); margin: 0; }
+    .diamond { width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); margin: .7rem auto 0; }
+
+    /* Illustration */
+    .illustration { position: relative; min-height: 520px; height: 100%; }
+    .flag-brush {
+      position: absolute; left: 0; top: 0; width: 85%; height: 50%; opacity: .92;
+      background:
+        linear-gradient(155deg, transparent 18%, #ff9933 19%, #ff9933 36%, transparent 37%),
+        linear-gradient(155deg, transparent 50%, #138808 51%, #138808 66%, transparent 67%);
+      -webkit-mask-image: radial-gradient(ellipse at 0% 20%, #000 0%, transparent 75%);
+              mask-image: radial-gradient(ellipse at 0% 20%, #000 0%, transparent 75%);
+    }
+    .birds { position: absolute; top: 18%; left: 55%; font-size: 1.2rem; color: #4a2c1a; animation: float 6s ease-in-out infinite; }
+    .scene-back {
+      position: absolute; top: 90px; left: 0; right: 0;
+      display: flex; justify-content: center; align-items: flex-end; gap: .4rem;
+      font-size: clamp(3.4rem, 6vw, 5.4rem); filter: drop-shadow(0 8px 8px rgba(0,0,0,.25));
+    }
+    .scene-back span, .scene-front span { display: inline-block; animation: float 5s ease-in-out infinite; }
+    .scene-back span:nth-child(2) { font-size: 1.25em; animation-delay: .6s; }
+    .scene-back span:nth-child(3) { animation-delay: 1.2s; }
+    .scene-front {
+      position: absolute; top: 250px; left: 0; right: 0;
+      display: flex; justify-content: center; align-items: flex-end; gap: .3rem;
+      font-size: clamp(2.6rem, 5vw, 4rem); filter: drop-shadow(0 6px 6px rgba(0,0,0,.28));
+    }
+    .scene-front span:nth-child(even) { animation-delay: .8s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .illu-caption {
+      position: absolute; left: 1rem; bottom: .5rem;
+      font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--maroon); line-height: 1.1;
+    }
+    .illu-caption::after { content: ""; display: block; width: 190px; height: 3px; margin-top: .4rem; border-radius: 50%; background: var(--maroon); }
+
+    /* Form card */
+    .form-card {
+      background: rgba(255, 251, 243, .96); border: 1px solid var(--gold); border-radius: 22px;
+      padding: 1.8rem 1.8rem 1.4rem; box-shadow: 0 14px 40px rgba(122,18,18,.15);
+      transition: box-shadow .3s;
+    }
+    .form-card:hover { box-shadow: 0 20px 50px rgba(122,18,18,.22); }
+
+    .input-wrap { position: relative; }
+    .input-wrap > i.lead-icon {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--text); z-index: 2; pointer-events: none;
+    }
+    .input-wrap .form-control, .input-wrap .form-select {
+      height: 54px; border-radius: 12px; border: 1px solid #b9a58a; background-color: #fffaf2;
+      padding-left: 3.3rem; font-size: 1rem;
+    }
+    .input-wrap .form-control:focus, .input-wrap .form-select:focus { border-color: var(--maroon); box-shadow: 0 0 0 .2rem rgba(122,18,18,.12); }
+    .input-wrap .form-control::placeholder { color: #6b5a4c; }
+    .dob-label { position: absolute; left: 3.3rem; top: 50%; transform: translateY(-50%); z-index: 2; pointer-events: none; color: #6b5a4c; }
+    .input-wrap input[type="date"] { padding-left: 3.3rem; color: transparent; }
+    .input-wrap input[type="date"]:focus, .input-wrap input[type="date"].has-value { color: var(--text); padding-left: 16rem; }
+    .input-wrap input[type="date"].has-value ~ .dob-label, .input-wrap input[type="date"]:focus ~ .dob-label { color: #6b5a4c; }
+    @media (max-width: 575px) {
+      .input-wrap input[type="date"]:focus, .input-wrap input[type="date"].has-value { padding-left: 3.3rem; }
+      .dob-label { display: none; }
+      .input-wrap input[type="date"] { color: var(--text); }
+    }
+
+    .pref-title { display: flex; align-items: center; gap: 1rem; margin: 1.3rem 0 .9rem; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; color: var(--maroon); justify-content: center; }
+    .pref-title::before, .pref-title::after { content: ""; flex: 1; height: 1px; background: var(--gold); }
+
+    .form-check-input { width: 1.4rem; height: 1.4rem; border: 1px solid #8d7a62; border-radius: 6px; background-color: transparent; margin-top: 0; }
+    .form-check-input:checked { background-color: var(--maroon); border-color: var(--maroon); }
+    .form-check-input:focus { box-shadow: 0 0 0 .2rem rgba(122,18,18,.15); }
+    .terms a, .back-link { color: var(--maroon); }
+
+    .btn-save {
+      width: 100%; background: var(--maroon); color: #fff; border: 0; border-radius: 50px;
+      padding: .85rem; font-size: 1.15rem; font-weight: 500; transition: .3s;
+    }
+    .btn-save:hover { background: var(--maroon-dark); color: #fff; transform: translateY(-3px); box-shadow: 0 12px 26px rgba(122,18,18,.35); }
+
+    /* ---------- Footer band ---------- */
+    footer.band {
+      position: relative; z-index: 5;
+      background: linear-gradient(90deg, var(--maroon-dark), var(--maroon), var(--maroon-dark));
+      color: #fff; padding: 1rem 0; text-align: center;
+    }
+    .band-inner { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+    .band-inner::before, .band-inner::after { content: ""; height: 1px; flex: 0 1 260px; background: var(--gold-light); }
+    .band-inner i { color: var(--gold-light); font-size: 2rem; }
+    .band-text { font-family: 'Dancing Script', cursive; font-size: 1.9rem; font-style: italic; margin: 0; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(35px); transition: all .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.left { transform: translateX(-50px); }
+    .reveal.right { transform: translateX(50px); }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 991px) { .illustration { min-height: 440px; } .scene-front { top: 210px; } }
+  </style>
+</head>
+<body>
+
+  <div class="mandala tl"></div>
+  <div class="mandala tr"></div>
+  <div class="mandala bl"></div>
+  <div class="mandala br"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg p-0">
+        <a class="brand" href="#">
+          <span class="brand-logo"><i class="bi bi-flower1"></i></span>
+          <div>
+            <h1 class="brand-name">Swadesh</h1>
+            <div class="brand-tag">Tradition <i class="bi bi-circle-fill"></i> Culture <i class="bi bi-circle-fill"></i> Pride</div>
+          </div>
+        </a>
+        <span class="brand-divider d-none d-lg-block"></span>
+
+        <button class="navbar-toggler ms-auto" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav me-auto mt-3 mt-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-house-fill"></i>Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bag-fill"></i>Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-info-circle-fill"></i>About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-headset"></i>Contact</a></li>
+          </ul>
+          <div class="dropdown mt-3 mt-lg-0">
+            <button class="btn btn-account dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-fill me-2"></i>My Account</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Orders</a></li>
+              <li><a class="dropdown-item" href="#">Wishlist</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container">
+
+      <div class="title-wrap reveal">
+        <div class="lotus-top"><i class="bi bi-flower1"></i></div>
+        <h2 class="page-title">Customer Details</h2>
+        <p class="page-sub">Tell us about yourself to continue shopping with Swadesh</p>
+        <div class="diamond"></div>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+
+        <!-- Illustration -->
+        <div class="col-lg-5 reveal left">
+          <div class="illustration">
+            <div class="flag-brush"></div>
+            <div class="birds">〰 ⌄ ⌄</div>
+            <div class="scene-back"><span>🏛️</span><span>🕌</span><span>🛕</span></div>
+            <div class="scene-front"><span>🎭</span><span>🪔</span><span>🏺</span><span>💃</span><span>🦚</span><span>🌼</span></div>
+            <div class="illu-caption">Discover India's<br>Timeless Traditions.</div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="col-lg-7 reveal right">
+          <div class="form-card">
+            <form id="detailsForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="input-wrap"><i class="bi bi-person-fill lead-icon"></i>
+                    <input type="text" class="form-control" id="fullName" placeholder="Full Name *" required></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="input-wrap"><i class="bi bi-envelope-fill lead-icon"></i>
+                    <input type="email" class="form-control" id="email" placeholder="Email Address *" required></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="input-wrap"><i class="bi bi-telephone-fill lead-icon"></i>
+                    <input type="tel" class="form-control" id="mobile" placeholder="Mobile Number *" maxlength="10" required></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="input-wrap"><i class="bi bi-geo-alt-fill lead-icon"></i>
+                    <input type="text" class="form-control" id="address" placeholder="Address *" required></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="input-wrap"><i class="bi bi-geo-fill lead-icon"></i>
+                    <select class="form-select" id="state" required>
+                      <option value="" selected>State *</option>
+                      <option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option>
+                      <option>Delhi</option><option>Goa</option><option>Gujarat</option>
+                      <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+                      <option>Maharashtra</option><option>Odisha</option><option>Punjab</option>
+                      <option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+                      <option>Uttar Pradesh</option><option>West Bengal</option>
+                    </select></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="input-wrap"><i class="bi bi-pin-map-fill lead-icon"></i>
+                    <select class="form-select" id="city" required>
+                      <option value="" selected>City *</option>
+                    </select></div>
+                </div>
+                <div class="col-12">
+                  <div class="input-wrap"><i class="bi bi-calendar-event-fill lead-icon"></i>
+                    <input type="date" class="form-control" id="dob" />
+                    <span class="dob-label" id="dobLabel">Date of Birth (Optional)</span></div>
+                </div>
+              </div>
+
+              <div class="pref-title">Your Preferences (Optional)</div>
+              <div class="row row-cols-2 row-cols-md-4 g-3 mb-3">
+                <div class="col"><div class="form-check d-flex align-items-center gap-2 p-0"><input class="form-check-input m-0" type="checkbox" id="p1"><label class="form-check-label" for="p1">Handloom</label></div></div>
+                <div class="col"><div class="form-check d-flex align-items-center gap-2 p-0"><input class="form-check-input m-0" type="checkbox" id="p2"><label class="form-check-label" for="p2">Handicrafts</label></div></div>
+                <div class="col"><div class="form-check d-flex align-items-center gap-2 p-0"><input class="form-check-input m-0" type="checkbox" id="p3"><label class="form-check-label" for="p3">Traditional Wear</label></div></div>
+                <div class="col"><div class="form-check d-flex align-items-center gap-2 p-0"><input class="form-check-input m-0" type="checkbox" id="p4"><label class="form-check-label" for="p4">Others</label></div></div>
+              </div>
+
+              <div class="form-check d-flex align-items-center gap-2 p-0 mb-3 terms">
+                <input class="form-check-input m-0" type="checkbox" id="agree" required>
+                <label class="form-check-label" for="agree">I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></label>
+              </div>
+
+              <button type="submit" class="btn-save"><i class="bi bi-person-check-fill me-2"></i>Save Details</button>
+              <div id="msg" class="text-center mt-2 small fw-medium"></div>
+
+              <div class="text-center mt-2">
+                <a href="#" class="back-link"><i class="bi bi-arrow-left me-2"></i>Back to Home</a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER BAND -->
+  <footer class="band">
+    <div class="container">
+      <div class="band-inner">
+        <i class="bi bi-flower1"></i>
+        <p class="band-text">Swadesh – Bringing India Closer to You</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('show'), i * 150);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // State -> City dependent dropdown
+    const cities = {
+      'Andhra Pradesh': ['Visakhapatnam','Vijayawada','Tirupati'],
+      'Assam': ['Guwahati','Dibrugarh','Silchar'],
+      'Bihar': ['Patna','Gaya','Bhagalpur'],
+      'Delhi': ['New Delhi','Dwarka','Rohini'],
+      'Goa': ['Panaji','Margao','Vasco da Gama'],
+      'Gujarat': ['Ahmedabad','Surat','Vadodara'],
+      'Karnataka': ['Bengaluru','Mysuru','Belagavi','Hubballi','Mangaluru','Khanapur'],
+      'Kerala': ['Kochi','Thiruvananthapuram','Kozhikode'],
+      'Madhya Pradesh': ['Bhopal','Indore','Gwalior'],
+      'Maharashtra': ['Mumbai','Pune','Nagpur','Kolhapur'],
+      'Odisha': ['Bhubaneswar','Cuttack','Puri'],
+      'Punjab': ['Ludhiana','Amritsar','Chandigarh'],
+      'Rajasthan': ['Jaipur','Jodhpur','Udaipur'],
+      'Tamil Nadu': ['Chennai','Madurai','Coimbatore'],
+      'Telangana': ['Hyderabad','Warangal','Nizamabad'],
+      'Uttar Pradesh': ['Lucknow','Varanasi','Agra'],
+      'West Bengal': ['Kolkata','Howrah','Siliguri']
+    };
+    const stateSel = document.getElementById('state');
+    const citySel = document.getElementById('city');
+    stateSel.addEventListener('change', () => {
+      citySel.innerHTML = '<option value="" selected>City *</option>';
+      (cities[stateSel.value] || []).forEach(c => {
+        const o = document.createElement('option'); o.textContent = c; citySel.appendChild(o);
+      });
+    });
+
+    // Date of birth label handling
+    const dob = document.getElementById('dob');
+    const dobLabel = document.getElementById('dobLabel');
+    dob.max = new Date().toISOString().split('T')[0];
+    dob.addEventListener('input', () => dob.classList.toggle('has-value', !!dob.value));
+
+    // Validation
+    document.getElementById('detailsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('msg');
+      const v = id => document.getElementById(id).value.trim();
+      const fail = t => { msg.className = 'text-center mt-2 small fw-medium text-danger'; msg.textContent = t; };
+
+      if (!v('fullName') || !v('email') || !v('mobile') || !v('address') || !v('state') || !v('city'))
+        return fail('Please fill in all the required (*) fields.');
+      if (!/^\S+@\S+\.\S+$/.test(v('email'))) return fail('Please enter a valid email address.');
+      if (!/^[0-9]{10}$/.test(v('mobile'))) return fail('Mobile number must be 10 digits.');
+      if (!document.getElementById('agree').checked) return fail('Please accept the Terms & Privacy Policy.');
+
+      msg.className = 'text-center mt-2 small fw-medium text-success';
+      msg.textContent = 'Details saved successfully! (demo)';
+    });
+  </script>
+</body>
+</html>

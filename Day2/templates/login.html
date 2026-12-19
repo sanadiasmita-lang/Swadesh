@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – Swadesh</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #7a1212;
+      --maroon-dark: #5e0c0c;
+      --gold: #c8892b;
+      --gold-light: #f0b95a;
+      --cream: #fdf4e3;
+      --text: #3d1a1a;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 30%, rgba(255, 214, 160, .45), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(255, 224, 180, .5), transparent 45%),
+        var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-name { font-family: 'Playfair Display', serif; }
+
+    /* ---------- Corner mandalas ---------- */
+    .mandala {
+      position: fixed; width: 200px; height: 200px; border-radius: 50%;
+      border: 2px dashed rgba(200,137,43,.5); pointer-events: none; z-index: 0;
+      box-shadow: inset 0 0 0 14px rgba(200,137,43,.1), inset 0 0 0 30px rgba(200,137,43,.08), inset 0 0 0 46px rgba(200,137,43,.06);
+      animation: rotate 60s linear infinite;
+    }
+    .mandala.tl { top: -100px; left: -100px; }
+    .mandala.tr { top: 90px; right: -100px; }
+    .mandala.bl { bottom: 40px; left: -100px; }
+    .mandala.br { bottom: -80px; right: -80px; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* ---------- Header ---------- */
+    header.site-header {
+      position: relative; z-index: 5;
+      padding: .8rem 0;
+      border-bottom: 6px double var(--gold);
+      background: rgba(253,244,227,.92);
+      backdrop-filter: blur(6px);
+    }
+    .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+    .brand-logo { font-size: 3.4rem; color: var(--gold); line-height: 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+    .brand-name { font-size: 3.2rem; font-weight: 800; color: var(--maroon); line-height: .95; margin: 0; }
+    .brand-tag { color: var(--maroon); font-size: 1.05rem; letter-spacing: .4px; }
+    .brand-tag i { font-size: .4rem; vertical-align: middle; margin: 0 .4rem; color: var(--gold); }
+    .brand-divider { width: 2px; height: 80px; background: var(--gold); margin: 0 1.5rem; opacity: .8; }
+
+    .site-header .nav-link {
+      color: var(--text); font-weight: 500; padding: .55rem 1.1rem !important; border-radius: 50px; transition: .25s;
+    }
+    .site-header .nav-link i { margin-right: .35rem; }
+    .site-header .nav-link:hover { background: rgba(122,18,18,.08); color: var(--maroon); }
+    .btn-account {
+      background: var(--maroon); color: #fff; border-radius: 50px; padding: .6rem 1.4rem; border: 0; font-weight: 500;
+    }
+    .btn-account:hover { background: var(--maroon-dark); color: #fff; }
+
+    /* ---------- Main ---------- */
+    main { position: relative; z-index: 2; flex: 1; padding: 2.5rem 0 3rem; display: flex; align-items: center; }
+
+    /* Left brand panel */
+    .brand-panel { text-align: center; position: relative; }
+    .big-lotus { font-size: 5rem; color: var(--gold); line-height: 1; filter: drop-shadow(0 3px 3px rgba(0,0,0,.2)); animation: float 5s ease-in-out infinite; }
+    .big-name { font-size: clamp(4rem, 8vw, 6.5rem); font-weight: 800; color: var(--maroon); line-height: 1; margin: 0; }
+    .big-tag {
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.6rem; color: var(--maroon);
+      display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: .4rem;
+    }
+    .big-tag::before, .big-tag::after { content: ""; height: 1px; width: 70px; background: var(--maroon); opacity: .6; }
+    .big-tag i { font-size: .45rem; color: var(--maroon); }
+    .swoosh { width: 380px; max-width: 80%; height: 4px; margin: 0 auto .4rem; border-radius: 50%; background: var(--maroon); }
+
+    .illustration { position: relative; height: 330px; margin-top: 1.5rem; }
+    .flag-brush {
+      position: absolute; right: 0; top: 0; width: 55%; height: 60%; opacity: .9;
+      background:
+        linear-gradient(160deg, transparent 20%, #ff9933 21%, #ff9933 38%, transparent 39%),
+        linear-gradient(160deg, transparent 52%, #138808 53%, #138808 70%, transparent 71%);
+      -webkit-mask-image: radial-gradient(ellipse at 100% 40%, #000 0%, transparent 75%);
+              mask-image: radial-gradient(ellipse at 100% 40%, #000 0%, transparent 75%);
+    }
+    .scene {
+      position: absolute; left: 0; right: 0; top: 10px;
+      display: flex; justify-content: center; align-items: flex-end; gap: .5rem;
+      font-size: clamp(3rem, 6vw, 4.8rem); filter: drop-shadow(0 8px 8px rgba(0,0,0,.25));
+    }
+    .scene span { animation: float 5s ease-in-out infinite; display: inline-block; }
+    .scene span:nth-child(2) { animation-delay: .6s; font-size: 1.25em; }
+    .scene span:nth-child(3) { animation-delay: 1.2s; }
+    .scene-front {
+      position: absolute; left: 0; right: 0; top: 120px;
+      display: flex; justify-content: center; gap: .4rem; font-size: clamp(2.6rem, 5vw, 3.8rem);
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,.25));
+    }
+    .scene-front span { animation: float 4s ease-in-out infinite; display: inline-block; }
+    .scene-front span:nth-child(even) { animation-delay: .8s; }
+    .birds { position: absolute; top: 0; right: 28%; font-size: 1.2rem; color: #4a2c1a; animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .illu-caption {
+      position: absolute; left: 1rem; bottom: 0;
+      font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--maroon); line-height: 1.1; text-align: left;
+    }
+    .illu-caption::after { content: ""; display: block; width: 190px; height: 3px; margin-top: .4rem; border-radius: 50%; background: var(--maroon); }
+
+    /* Login card */
+    .login-card {
+      position: relative;
+      background: rgba(255, 251, 243, .96);
+      border: 1px solid var(--gold); border-radius: 22px;
+      padding: 2.2rem 2.5rem 2.4rem;
+      box-shadow: 0 14px 40px rgba(122,18,18,.15);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .login-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(122,18,18,.22); }
+    .login-card .corner { position: absolute; color: var(--gold); font-size: 1.8rem; opacity: .85; }
+    .corner.c1 { top: 8px; left: 12px; transform: rotate(0deg); }
+    .corner.c2 { top: 8px; right: 12px; transform: scaleX(-1); }
+    .corner.c3 { bottom: 8px; left: 12px; transform: scaleY(-1); }
+    .corner.c4 { bottom: 8px; right: 12px; transform: scale(-1,-1); }
+
+    .card-lotus { text-align: center; color: var(--gold); font-size: 2.6rem; line-height: 1; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+    .card-lotus::before, .card-lotus::after { content: ""; height: 1px; flex: 0 1 140px; background: var(--gold); }
+    .welcome { text-align: center; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; color: var(--maroon); margin: .4rem 0 0; }
+    .welcome-sub { text-align: center; font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: var(--maroon); margin-bottom: 1.6rem; }
+
+    .input-wrap { position: relative; margin-bottom: 1.1rem; }
+    .input-wrap > i.lead-icon {
+      position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--text);
+    }
+    .input-wrap .form-control {
+      height: 62px; border-radius: 12px; border: 1px solid #b9a58a; background: #fffaf2;
+      padding-left: 4rem; padding-right: 3.2rem; font-size: 1.05rem;
+    }
+    .input-wrap .form-control:focus { border-color: var(--maroon); box-shadow: 0 0 0 .2rem rgba(122,18,18,.12); }
+    .toggle-pass {
+      position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%);
+      background: none; border: 0; font-size: 1.4rem; color: var(--text);
+    }
+
+    .form-check-input { width: 1.5rem; height: 1.5rem; border: 1px solid #8d7a62; border-radius: 6px; background-color: transparent; margin-top: 0; }
+    .form-check-input:checked { background-color: var(--maroon); border-color: var(--maroon); }
+    .form-check-input:focus { box-shadow: 0 0 0 .2rem rgba(122,18,18,.15); }
+    .form-check-label { margin-left: .5rem; font-size: 1.05rem; }
+    .forgot { color: var(--maroon); text-decoration: none; font-weight: 500; }
+    .forgot:hover { text-decoration: underline; }
+
+    .btn-signin {
+      width: 100%; background: var(--maroon); color: #fff; border: 0; border-radius: 50px;
+      padding: .9rem; font-size: 1.2rem; font-weight: 500; transition: .3s;
+    }
+    .btn-signin:hover { background: var(--maroon-dark); color: #fff; transform: translateY(-3px); box-shadow: 0 12px 26px rgba(122,18,18,.35); }
+    .or-line { display: flex; align-items: center; gap: 1rem; margin: .9rem 1rem; font-weight: 500; }
+    .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--gold); }
+    .btn-create {
+      width: 100%; background: transparent; color: var(--maroon); border: 1px solid var(--gold); border-radius: 50px;
+      padding: .85rem; font-size: 1.1rem; font-weight: 500; transition: .3s;
+    }
+    .btn-create:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); transform: translateY(-3px); }
+
+    /* ---------- Footer band ---------- */
+    footer.band {
+      position: relative; z-index: 5;
+      background: linear-gradient(90deg, var(--maroon-dark), var(--maroon), var(--maroon-dark));
+      color: #fff; padding: 1rem 0; text-align: center;
+    }
+    .band-inner { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+    .band-inner::before, .band-inner::after { content: ""; height: 1px; flex: 0 1 260px; background: var(--gold-light); }
+    .band-inner i { color: var(--gold-light); font-size: 2rem; }
+    .band-text { font-family: 'Dancing Script', cursive; font-size: 1.9rem; font-style: italic; margin: 0; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(35px); transition: all .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.left { transform: translateX(-50px); }
+    .reveal.right { transform: translateX(50px); }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 991px) {
+      .brand-panel { margin-bottom: 1.5rem; }
+      .illustration { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mandala tl"></div>
+  <div class="mandala tr"></div>
+  <div class="mandala bl"></div>
+  <div class="mandala br"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg p-0">
+        <a class="brand" href="#">
+          <span class="brand-logo"><i class="bi bi-flower1"></i></span>
+          <div>
+            <h1 class="brand-name">Swadesh</h1>
+            <div class="brand-tag">Tradition <i class="bi bi-circle-fill"></i> Culture <i class="bi bi-circle-fill"></i> Pride</div>
+          </div>
+        </a>
+        <span class="brand-divider d-none d-lg-block"></span>
+
+        <button class="navbar-toggler ms-auto" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav me-auto mt-3 mt-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-house-fill"></i>Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bag-fill"></i>Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-info-circle-fill"></i>About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-headset"></i>Contact</a></li>
+          </ul>
+          <div class="dropdown mt-3 mt-lg-0">
+            <button class="btn btn-account dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-fill me-2"></i>My Account</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Orders</a></li>
+              <li><a class="dropdown-item" href="#">Wishlist</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container">
+      <div class="row align-items-center g-4">
+
+        <!-- Brand panel -->
+        <div class="col-lg-6 brand-panel reveal left">
+          <div class="big-lotus"><i class="bi bi-flower1"></i></div>
+          <h2 class="big-name">Swadesh</h2>
+          <div class="swoosh"></div>
+          <div class="big-tag">Tradition <i class="bi bi-circle-fill"></i> Culture <i class="bi bi-circle-fill"></i> Pride</div>
+
+          <div class="illustration">
+            <div class="flag-brush"></div>
+            <div class="birds">〰 ⌄ ⌄</div>
+            <div class="scene"><span>🛕</span><span>🏛️</span><span>🕌</span></div>
+            <div class="scene-front"><span>🎭</span><span>🪔</span><span>🏺</span><span>💃</span><span>🌼</span></div>
+            <div class="illu-caption">Discover India's<br>Timeless Traditions...</div>
+          </div>
+        </div>
+
+        <!-- Login card -->
+        <div class="col-lg-6 reveal right">
+          <div class="login-card">
+            <i class="bi bi-flower3 corner c1"></i>
+            <i class="bi bi-flower3 corner c2"></i>
+            <i class="bi bi-flower3 corner c3"></i>
+            <i class="bi bi-flower3 corner c4"></i>
+
+            <div class="card-lotus"><i class="bi bi-flower1"></i></div>
+            <h2 class="welcome">Welcome Back!</h2>
+            <p class="welcome-sub">Sign in to continue your journey with Swadesh</p>
+
+            <form id="loginForm" novalidate>
+              <div class="input-wrap">
+                <i class="bi bi-person-fill lead-icon"></i>
+                <input type="text" class="form-control" id="userId" placeholder="Email Address / Mobile Number" required />
+              </div>
+
+              <div class="input-wrap">
+                <i class="bi bi-lock-fill lead-icon"></i>
+                <input type="password" class="form-control" id="password" placeholder="Password" required />
+                <button type="button" class="toggle-pass" id="togglePass" aria-label="Show password"><i class="bi bi-eye-slash-fill"></i></button>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check d-flex align-items-center p-0">
+                  <input class="form-check-input m-0" type="checkbox" id="remember" />
+                  <label class="form-check-label" for="remember">Remember Me</label>
+                </div>
+                <a href="#" class="forgot">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="btn-signin"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+              <div id="msg" class="text-center mt-2 small fw-medium"></div>
+
+              <div class="or-line">or</div>
+
+              <button type="button" class="btn-create"><i class="bi bi-person-plus-fill me-2"></i>Create New Account <i class="bi bi-arrow-right ms-2"></i></button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER BAND -->
+  <footer class="band">
+    <div class="container">
+      <div class="band-inner">
+        <i class="bi bi-flower1"></i>
+        <p class="band-text">Swadesh – Bringing India Closer to You</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('show'), i * 150);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Show / hide password
+    const pass = document.getElementById('password');
+    document.getElementById('togglePass').addEventListener('click', function () {
+      const show = pass.type === 'password';
+      pass.type = show ? 'text' : 'password';
+      this.innerHTML = show ? '<i class="bi bi-eye-fill"></i>' : '<i class="bi bi-eye-slash-fill"></i>';
+    });
+
+    // Demo form validation
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('msg');
+      const id = document.getElementById('userId').value.trim();
+      if (!id || !pass.value) {
+        msg.className = 'text-center mt-2 small fw-medium text-danger';
+        msg.textContent = 'Please enter your email/mobile number and password.';
+        return;
+      }
+      msg.className = 'text-center mt-2 small fw-medium text-success';
+      msg.textContent = 'Signed in successfully! (demo)';
+    });
+  </script>
+</body>
+</html>
